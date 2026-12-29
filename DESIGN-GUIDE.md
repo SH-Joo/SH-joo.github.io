@@ -15,7 +15,7 @@
 ```html
 <article>
   <p class="story-date"><time datetime="2024-01">Jan 2024</time> &nbsp; / &nbsp; Award</p>
-  <h3>Best Paper Award at ICSMB 2024 in Fukuoka</h3>
+  <h3>Best Paper Award at ICSMB 2024</h3>
   <div class="story-content">
     <p>My undergraduate research received a Best Paper Award in Fukuoka.</p>
   </div>
