@@ -282,40 +282,67 @@
         </div>
       </div>
 
-      <section class="fc-news" id="news" aria-labelledby="news-heading">
+      <section class="fc-news" data-reader="news" id="news" aria-labelledby="news-heading">
         <div class="front-marker">
           <h2 id="news-heading"><span class="mobile-only">01 B &nbsp; / &nbsp; </span>News</h2>
-          <em class="mobile-only">Siheon Joo</em>
+          <div class="story-pager"></div>
         </div>
-        <article class="lead">
-          <h3>Seeing past traffic in inspection video</h3>
-          <figure>
-            <img src="public/images/i3ce2026.jpg" width="3133" height="1572" alt="Siheon Joo presenting motion masking at I3CE in Incheon." fetchpriority="high">
-            <figcaption><span class="desktop-only">Siheon Joo presenting at ASCE I3CE in Incheon, South Korea.</span><span class="mobile-only">ASCE I3CE 2026, Incheon, South Korea.</span></figcaption>
-          </figure>
-          <p>At I3CE in June 2026, I presented a way to mask moving objects in video so that inspection models can focus on the structure in view.</p>
-        </article>
-
-        <!-- Newest first. The first two headlines appear below the lead story. -->
-        <div class="news-briefs" id="briefs">
+        <!-- One article per page, newest first. The teasers use each article's date and heading. -->
+        <div class="story-track" id="news-stories" role="region" aria-label="News stories" tabindex="0">
           <article>
-            <p><time datetime="2026-03">Mar 2026</time> &nbsp; / &nbsp; Award</p>
-            <h3><a href="public/images/CEE_Best_2026.jpg" target="_blank" rel="noopener">Crack detection study wins CEE Best Paper of the Year</a></h3>
+            <p class="story-date"><time datetime="2026-06">Jun 2026</time> &nbsp; / &nbsp; Conference</p>
+            <h3>Seeing past traffic in inspection video</h3>
+            <div class="story-content">
+              <figure>
+                <img src="public/images/i3ce2026.jpg" width="3133" height="1572" alt="Siheon Joo presenting motion masking at I3CE in Incheon." fetchpriority="high">
+                <figcaption>ASCE I3CE 2026, Incheon, South Korea.</figcaption>
+              </figure>
+              <p>At I3CE, I presented a way to mask moving objects in video so that inspection models can focus on the structure in view.</p>
+            </div>
           </article>
           <article>
-            <p><time datetime="2026">2026</time> &nbsp; / &nbsp; Publication</p>
-            <h3><a href="https://doi.org/10.1016/j.autcon.2025.106719" target="_blank" rel="noopener">FACS-Net appears in Automation in Construction</a></h3>
+            <p class="story-date"><time datetime="2026-03">Mar 2026</time> &nbsp; / &nbsp; Award</p>
+            <h3>Crack detection study wins CEE Best Paper of the Year</h3>
+            <div class="story-content portrait">
+              <figure>
+                <img src="public/images/CEE_Best_2026.jpg" width="1800" height="2400" alt="The CEE Best Paper award and certificate.">
+                <figcaption>Yonsei University, March 2026.</figcaption>
+              </figure>
+              <p>Yonsei’s BK21 group in Civil and Environmental Engineering recognized our work on FACS-Net and CT-Loss for tracing the paths of hairline cracks.</p>
+            </div>
           </article>
           <article>
-            <p><time datetime="2025-09">Sep 2025</time> &nbsp; / &nbsp; Lab</p>
-            <h3><a href="public/images/lab.jpg" target="_blank" rel="noopener">Joined the Smart Infrastructure Lab at Yonsei University</a></h3>
+            <p class="story-date"><time datetime="2026">2026</time> &nbsp; / &nbsp; Publication</p>
+            <h3>FACS-Net appears in Automation in Construction</h3>
+            <div class="story-content portrait">
+              <figure>
+                <img src="public/images/FACS-net(mini).png" width="2180" height="2325" alt="Crack photograph and three corresponding masks.">
+                <figcaption>Tracing cracks in pavement.</figcaption>
+              </figure>
+              <p>Our model learns to follow fine cracks by penalizing gaps in its predictions. We tested it on cracks as narrow as two pixels. <a href="https://doi.org/10.1016/j.autcon.2025.106719" target="_blank" rel="noopener">Read the paper</a></p>
+            </div>
           </article>
           <article>
-            <p><time datetime="2024-01">Jan 2024</time> &nbsp; / &nbsp; Award</p>
+            <p class="story-date"><time datetime="2025-09">Sep 2025</time> &nbsp; / &nbsp; Lab</p>
+            <h3>Joined the Smart Infrastructure Lab at Yonsei University</h3>
+            <div class="story-content portrait">
+              <figure>
+                <img src="public/images/lab.jpg" width="920" height="930" alt="Siheon Joo standing in front of a fountain at night.">
+              </figure>
+              <p>I joined Yonsei’s integrated M.S.–Ph.D. program to study how computer vision can make infrastructure inspections more reliable on site.</p>
+            </div>
+          </article>
+          <article>
+            <p class="story-date"><time datetime="2024-01">Jan 2024</time> &nbsp; / &nbsp; Award</p>
             <h3>Best Paper Award at ICSMB 2024 in Fukuoka</h3>
+            <div class="story-content">
+              <p>My undergraduate research received a Best Paper Award at the 9th International Conference on Small and Medium Business in Fukuoka, Japan.</p>
+              <p>At the conference, our group presented work on recovering fine detail in low-resolution images, reducing artifacts in style transfer and improving line art.</p>
+              <p><a href="#profile">See conference publications</a></p>
+            </div>
           </article>
         </div>
-        <button type="button" class="all-news" aria-expanded="false" aria-controls="briefs">All news</button>
+        <div class="news-briefs" aria-label="Other news"></div>
         <div class="front-folio mobile-only">
           <span>Front &nbsp; / &nbsp; 2 of 2</span>
           <a href="#profile">Next &nbsp; / &nbsp; Profile</a>
@@ -502,19 +529,19 @@
   </section>
 
   <!-- ===== PAGE 3 — PROJECTS ===== -->
-  <section class="page" id="projects">
+  <section class="page" id="projects" data-reader="research">
     <div class="wrap">
       <header class="research-mast">
         <h2><span class="research-desktop">Research</span><span class="research-mobile">03 &nbsp; / &nbsp; Projects</span></h2>
         <p class="research-desktop">Computer vision for infrastructure inspection</p>
-        <p class="research-mobile">Siheon Joo</p>
+        <div class="story-pager"></div>
       </header>
 
-      <div class="research-stories">
+      <div class="research-stories story-track" id="research-stories" role="region" aria-label="Research topics" tabindex="0">
         <article class="research-cracks">
           <header>
             <p class="research-kicker">I &nbsp; / &nbsp; Crack detection</p>
-            <h3>Can a model<br class="research-mobile"> follow a crack<br class="research-desktop"> just<br class="research-mobile"> two pixels wide?</h3>
+            <h3>Can a model follow a crack just two pixels wide?</h3>
           </header>
           <div>
             <figure>
@@ -538,9 +565,9 @@
                   FACS-Net
                 </button>
               </div>
-              <figcaption class="research-desktop">The same patch of pavement from CrackVision12K, image 10885. White lines show predicted cracks.</figcaption>
+              <figcaption>CrackVision12K, image 10885. White lines show predicted cracks.</figcaption>
             </figure>
-            <p class="research-copy">A model can find pieces of a hairline crack and miss how they connect.<br> I train it to follow the crack by penalizing gaps in its prediction.</p>
+            <p class="research-copy">A model can find pieces of a hairline crack and miss how they connect. I train it to follow the crack by penalizing gaps in its prediction.</p>
           </div>
           <footer class="research-links">
             <strong class="research-desktop">FACS-Net &amp; CT-Loss</strong>
@@ -553,10 +580,10 @@
         <article class="research-motion">
           <header>
             <p class="research-kicker">II &nbsp; / &nbsp; Video inspection</p>
-            <h3>What if a car<br class="research-desktop"> crosses the frame?</h3>
+            <h3>What if a car crosses the frame?</h3>
           </header>
           <div>
-            <figure class="research-desktop">
+            <figure>
               <button type="button" class="research-zoom" aria-haspopup="dialog" aria-label="Enlarge traffic frame from the I3CE presentation">
                 <span class="research-crop research-traffic">
                   <img src="public/images/i3ce2026.jpg" width="3133" height="1572" alt="Boxes mark vehicles crossing an intersection in inspection footage.">
@@ -598,7 +625,11 @@
 </main>
 
 <script>
-  function navTo(id){ document.getElementById(id)?.scrollIntoView(); }
+  function navTo(id){
+    // The FACS-Net publication links directly to its research story.
+    if(id === 'projects') document.getElementById('research-stories').scrollTo({left:0, behavior:'instant'});
+    document.getElementById(id)?.scrollIntoView();
+  }
 
   var curFilter='all';
   function setFilter(btn){

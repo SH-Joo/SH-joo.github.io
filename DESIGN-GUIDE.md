@@ -2,7 +2,7 @@
 
 [design-draft.html](design-draft.html)을 열고 바꿀 제목이나 본문을 검색하세요. 저장한 뒤 같은 파일을 브라우저에서 새로 고치면 됩니다.
 
-- **새 소식**은 `id="briefs"` 바로 아래에 `<article>` 하나를 추가하세요.
+- **새 소식**은 `id="news-stories"` 바로 아래에 `<article>` 하나를 추가하세요.
 - **논문을 추가할 때**는 `id="publist"`에서 해당 연도의 `.pub` 하나를 복사하세요. 1면 통계는 자동으로 바뀝니다. 2면의 필터 개수와 `.cv-stats`는 직접 고치세요.
 - **연구 주제가 바뀌면** `id="projects"` 안에서 질문과 설명을 수정하세요. 새 논문이 나올 때마다 3면을 다시 쓸 필요는 없습니다.
 
@@ -10,16 +10,19 @@
 
 소개는 `.fc-about`, 연락처는 `.fc-contact`와 하단 `.footbar`에서 수정합니다. 소속이나 직함이 바뀌면 `.mh` 안의 데스크톱·모바일·인쇄용 문구를 함께 확인하세요.
 
-대표 기사 `.lead`에는 짧은 제목, 사진 한 장, 사진 설명, 한두 문장을 넣습니다. 사진을 바꾸면 `src`, 원본 크기(`width`, `height`), `alt`와 화면별 `figcaption` 문구를 맞추세요. 기존 대표 기사를 보관하려면 제목과 날짜를 단신으로 옮깁니다.
-
-단신은 `#briefs`에 최신순으로 넣습니다. **맨 위 두 건**이 대표 기사 아래에 보이고 **All news**를 누르면 나머지도 펼쳐집니다. 링크가 없으면 아래처럼 제목만 씁니다.
+소식은 `#news-stories` 안에 최신순으로 넣습니다. 기사 하나가 한 장입니다. 맨 앞 기사가 먼저 보이고 다른 기사 제목과 페이지 수는 자동으로 표시됩니다. 제목을 누르면 해당 기사가 같은 칸에 열립니다.
 
 ```html
 <article>
-  <p><time datetime="2024-01">Jan 2024</time> &nbsp; / &nbsp; Award</p>
+  <p class="story-date"><time datetime="2024-01">Jan 2024</time> &nbsp; / &nbsp; Award</p>
   <h3>Best Paper Award at ICSMB 2024 in Fukuoka</h3>
+  <div class="story-content">
+    <p>My undergraduate research received a Best Paper Award in Fukuoka.</p>
+  </div>
 </article>
 ```
+
+사진은 기존 기사처럼 `.story-content` 안의 첫 문단 앞에 `<figure>`를 넣고 경로, 원본 너비와 높이, 대체 텍스트, 사진 설명을 수정하세요. 세로 사진은 `class="story-content portrait"`를 쓰면 데스크톱에서 본문 왼쪽에 전체 사진이 보입니다.
 
 ## 2면 · 논문과 이력
 
@@ -32,7 +35,7 @@
 
 ## 3면 · 연구 질문과 그림
 
-`.research-cracks`와 `.research-motion`은 각각 질문(`h3`), 짧은 설명(`.research-copy`), 관련 링크(`.research-links`)로 구성됩니다. 제목을 바꾸면 화면별 줄바꿈용 `<br>` 위치도 확인하세요.
+`.research-cracks`와 `.research-motion`은 각각 질문(`h3`), 짧은 설명(`.research-copy`), 관련 링크(`.research-links`)로 구성됩니다. 주제를 추가하려면 `#research-stories` 안에 기존 `<article>`을 복사하고 내용을 바꾸세요.
 
 [public/research.css](public/research.css)에서 그림에 표시할 영역을 지정합니다. 좌표는 원본의 왼쪽 위를 기준으로 잰 픽셀 값입니다. 이미지를 교체하면 좌표와 대체 텍스트(`alt`)를 수정하고 확대 화면도 확인하세요. 1면과 3면이 I3CE 사진을 함께 쓰므로 대표 사진을 바꿀 때는 새 파일명을 사용하세요.
 
@@ -47,6 +50,7 @@
 
 ## 확인과 배포
 
+- 뉴스와 연구 주제 위에서 휠을 아래로 돌리거나 위로 쓸면 다음 기사가 오른쪽에서 들어옵니다. 화살표 버튼, 가로 스와이프, 키보드 좌우 방향키로도 넘길 수 있습니다. 첫 글과 마지막 글 바깥으로는 이전·다음 지면으로 이어집니다.
 - 데스크톱에서 1·2·3면 전환과 논문 검색·필터를 확인하세요. 모바일에서는 소개(01 A) → 소식(01 B) → 이력·논문 → 연구 질문 순으로 읽히고, 가로로 밀지 않아도 본문이 보여야 합니다.
 - **Download CV**로 인쇄 미리보기를 여세요. 필터를 켠 상태에서도 사진·연락처·학력·수상과 전체 논문이 나오고 소식과 연구 기사는 빠져야 합니다. PDF는 인쇄 창에서 저장합니다.
 - `main`에 푸시하면 [배포 워크플로](.github/workflows/deploy.yml)가 `design-draft.html`을 사이트의 `index.html`로 복사하고 `public/`과 `src/images/`를 함께 배포합니다. 새 이미지는 이 두 폴더에 넣고 경로의 대소문자를 맞추세요.
