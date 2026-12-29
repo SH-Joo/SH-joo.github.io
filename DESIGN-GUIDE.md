@@ -1,168 +1,52 @@
-# 디자인 시안 편집 가이드 (`design-draft.html`)
+# 홈페이지 편집 가이드
 
-이 문서는 흑백 신문형 시안([design-draft.html](design-draft.html))의 **콘텐츠를 직접 추가·수정**하는 방법을 정리합니다.
-모든 콘텐츠는 한 파일(`design-draft.html`) 안에 들어 있으며, 아래 스니펫을 복사해 해당 위치에 붙여넣으면 됩니다.
+[design-draft.html](design-draft.html)을 열고 바꿀 제목이나 본문을 검색하세요. 저장한 뒤 같은 파일을 브라우저에서 새로 고치면 됩니다.
 
-> 빌드/설치 불필요 — 파일을 브라우저로 열면 바로 반영됩니다. (확정 후 React 앱으로 이식 예정)
+- **새 소식**은 `id="briefs"` 바로 아래에 `<article>` 하나를 추가하세요.
+- **논문을 추가할 때**는 `id="publist"`에서 해당 연도의 `.pub` 하나를 복사하세요. 1면 통계는 자동으로 바뀝니다. 2면의 필터 개수와 `.cv-stats`는 직접 고치세요.
+- **연구 주제가 바뀌면** `id="projects"` 안에서 질문과 설명을 수정하세요. 새 논문이 나올 때마다 3면을 다시 쓸 필요는 없습니다.
 
----
+## 1면 · 소개와 소식
 
-## 0. 공통 규칙
+소개는 `.fc-about`, 연락처는 `.fc-contact`와 하단 `.footbar`에서 수정합니다. 소속이나 직함이 바뀌면 `.mh` 안의 데스크톱·모바일·인쇄용 문구를 함께 확인하세요.
 
-| 항목 | 값 |
-|---|---|
-| 강조색(네이비) | `#1f3a5f` (CSS 변수 `--accent`) |
-| 종이색 / 잉크 | `#f7f4ed` / `#1b1b1b` |
-| 이미지 경로 | `src/images/…` (로고·프로필) 또는 `public/blog/…` (그림) |
-| 페이지 구성 | 1면 Front · 2면 Profile(+Publications) · 3면~ Projects |
-| 칩 색 | 일반 = 네이비(`chip`), 수상/Best = 검정(`chip hl`) |
+대표 기사 `.lead`에는 짧은 제목, 사진 한 장, 사진 설명, 한두 문장을 넣습니다. 사진을 바꾸면 `src`, 원본 크기(`width`, `height`), `alt`와 화면별 `figcaption` 문구를 맞추세요. 기존 대표 기사를 보관하려면 제목과 날짜를 단신으로 옮깁니다.
 
-- 모든 이미지는 자동으로 **흑백 처리**됩니다(`filter:grayscale`).
-- 본인 이름은 저자 표기에서 `<b>Siheon Joo</b>`로 감싸면 **볼드** 처리됩니다.
-- 각 페이지는 **화면 높이에 꽉 차게** 설계되어 있습니다. 항목을 너무 많이 넣어 한 화면을 넘기면, 해당 열이 내부 스크롤되거나(왼쪽 열·뉴스) 가로 스크롤됩니다(논문). 자세히는 각 절 참고.
-
----
-
-## 1. News (1면) — 짧은 기사 추가
-
-위치: `<div class="col-news">` 안. 항목 순서 = **킥커 → 제목 → 이미지 → 본문**. 이미지는 기사마다 위치를 바꿉니다.
-
-**이미지 왼쪽(기본):**
-```html
-<div class="news">
-  <div class="news-kicker">2026 · 학회</div>
-  <div class="news-head">기사 제목</div>
-  <img class="news-img" src="public/blog/날짜/사진.png" alt="" />
-  <div class="news-text">본문 한두 문장.</div>
-</div>
-```
-
-- **이미지 오른쪽**: `<div class="news right">`
-- **가로로 긴 사진(열 전체 폭)**: `<div class="news wide">`
-- **이미지 없음**: `<img>` 줄을 빼면 됩니다.
-
-> 뉴스는 2단으로 흐릅니다. 많아지면 News 칸이 세로 스크롤됩니다. 학회·수상·개인 소식(결혼 등) 무엇이든 짧은 기사로 추가하세요.
-
----
-
-## 2. Publications (2면 우측) — 논문 추가
-
-위치: `<div class="publist" id="publist">` 안. 한 논문 = `.pub` 블록 하나.
+단신은 `#briefs`에 최신순으로 넣습니다. **맨 위 두 건**이 대표 기사 아래에 보이고 **All news**를 누르면 나머지도 펼쳐집니다. 링크가 없으면 아래처럼 제목만 씁니다.
 
 ```html
-<div class="pub" data-type="journal" data-year="2025" data-idx="11">
-  <div class="pub-no">01</div>
-  <div>
-    <div class="pub-title">논문 제목</div>
-    <div class="pub-authors"><b>Siheon Joo</b>, 공저자들</div>
-    <div class="pub-meta">2025 · 저널/학회명 · 비고 · <span class="pub-cite">Cited <b>0</b></span></div>
-    <div class="pub-links">
-      <span class="chip">SOTA</span>
-      <a class="lnk" href="DOI_또는_링크" target="_blank">Paper</a>
-    </div>
-  </div>
-</div>
+<article>
+  <p><time datetime="2024-01">Jan 2024</time> &nbsp; / &nbsp; Award</p>
+  <h3>Best Paper Award at ICSMB 2024 in Fukuoka</h3>
+</article>
 ```
 
-규칙:
-- `data-type` = `journal` | `conference` | `preprint` (필터 버튼이 이 값으로 분류)
-- `data-year` = 정렬용 연도, `data-idx` = 고유 번호(아무 숫자나, 중복만 피하면 됨)
-- `pub-no`는 **자동 번호 매김**되므로 값은 신경 안 써도 됩니다.
-- 수상 논문: `<span class="chip hl">Best Paper</span>` / 프로젝트 페이지가 있으면 `<a class="lnk" onclick="navTo('projects')">Project</a>`
-- 추가 후 상단 **필터 버튼의 개수**(`All · 10` 등)를 직접 갱신하세요.
-- 인용수(`Cited 0`)는 추후 OpenAlex 자동 동기화 예정. 지금은 수동.
+## 2면 · 논문과 이력
 
-> 논문이 늘면 우측 영역에서 **가로 스크롤**(단이 오른쪽으로 추가)됩니다.
+1. `#publist`에서 해당 연도 구분선(`.year-div`) 아래에 논문을 넣으세요. 화면에는 파일 순서대로 표시됩니다. 새 연도를 맨 위에 추가하면 `first` 클래스도 새 구분선으로 옮깁니다.
+2. `.pub`의 `data-type`은 `journal`, `conference`, `preprint` 중 하나로, `data-year`는 출판 연도로 지정하세요. 대표 논문에만 `data-selected="1"`을 붙입니다.
+3. 제목·저자·게재처와 `.pub-links`를 수정하세요. 본인 이름은 `<b>Siheon Joo</b>`로 표시합니다. FACS-Net의 **Project** 링크는 3면 `#projects`로 이동합니다.
+4. `.pubfilters`의 전체 및 유형별 개수와 `.cv-stats`의 숫자를 맞추세요. 논문 번호와 **Cite**는 자동 생성됩니다. DOI 또는 arXiv 링크가 OpenAlex 자료와 일치하고 인용이 있으면 인용수도 표시됩니다.
 
----
+학력과 수상은 2면 `.pcol-left`와 1면의 인쇄용 `.cv-edu`를 함께 수정하세요. 수상 항목은 `.brief` 하나씩 복사합니다.
 
-## 3. Projects (3면) — 프로젝트 추가
+## 3면 · 연구 질문과 그림
 
-프로젝트는 ① 왼쪽 목록(`.proj-item`)과 ② 오른쪽 기사(`.proj-doc`) **두 곳**에 추가하며, `id`로 연결됩니다.
+`.research-cracks`와 `.research-motion`은 각각 질문(`h3`), 짧은 설명(`.research-copy`), 관련 링크(`.research-links`)로 구성됩니다. 제목을 바꾸면 화면별 줄바꿈용 `<br>` 위치도 확인하세요.
 
-**① 왼쪽 목록 항목** (`<div class="proj-list">` 안):
-```html
-<div class="proj-item" onclick="selectProject('myid', this)">
-  <div class="pi-kicker">2025 · 저널/학회</div>
-  <div class="pi-head">프로젝트 이름</div>
-  <div class="pi-dek">한 줄 소개.</div>
-</div>
-```
+[public/research.css](public/research.css)에서 그림에 표시할 영역을 지정합니다. 좌표는 원본의 왼쪽 위를 기준으로 잰 픽셀 값입니다. 이미지를 교체하면 좌표와 대체 텍스트(`alt`)를 수정하고 확대 화면도 확인하세요. 1면과 3면이 I3CE 사진을 함께 쓰므로 대표 사진을 바꿀 때는 새 파일명을 사용하세요.
 
-**② 오른쪽 기사** (`<div class="proj-article">` 안). `id="proj-myid"`가 위 `selectProject('myid')`와 일치해야 함:
-```html
-<div class="proj-doc" id="proj-myid" style="display:none">
-  <div class="proj-kicker">Project · 분야 · 저널</div>
-  <h1 class="proj-headline">기사 헤드라인</h1>
-  <p class="proj-stand">한 문장 요약(이탤릭).</p>
-  <div class="proj-byline">By <b>Siheon Joo</b>, 공저자 · 저널 · 연도</div>
-  <div class="proj-toprule">
-    <span class="chip">칩</span>
-    <a class="lnk" href="링크" target="_blank">Paper</a>
-  </div>
-  <figure class="proj-hero"><img src="그림" alt="" /><figcaption>캡션</figcaption></figure>
-  <div class="proj-body">
-    <p class="proj-lead">드롭캡이 들어가는 첫 문단.</p>
-    <h2>소제목</h2>
-    <p>본문…</p>
-    <figure class="fig"><img src="그림" alt="" /><figcaption>캡션</figcaption></figure>
-    <blockquote class="pull">"인용/풀쿼트"</blockquote>
-    <!-- 결과 표가 필요하면 -->
-    <table class="restable">
-      <tr><th>Model</th><th>IoU</th></tr>
-      <tr><td><b>Ours</b></td><td><b>0.66</b></td></tr>
-    </table>
-  </div>
-</div>
-```
-- 기사 안에 **사이드 팩트박스**를 넣으려면 `proj-body` 맨 앞에 `<aside class="factbox">…</aside>` (FACS-Net 예시 참고).
-- 새 기사는 `style="display:none"`로 두고, 기본으로 보일 것만 표시(목록 항목에 `class="proj-item on"`).
+| 그림 | 원본 파일 | 원본 너비 | 시작점 (x, y) | 표시 영역 |
+|---|---|---:|---|---|
+| 노면 사진 | `public/blog/251222/Fig6.png` | 1054 | (165, 75) | 131 × 131 |
+| Hybrid-Segmentor | 같은 그림 | 1054 | (165, 492) | 131 × 131 |
+| FACS-Net | 같은 그림 | 1054 | (165, 352) | 131 × 131 |
+| 교통 영상 | `public/images/i3ce2026.jpg` | 3133 | (1292, 245) | 552 × 287 |
 
----
+`.research-crop`에서 `--source-width`, `--x`, `--y`, `--crop-width`, `--crop-height`를 정합니다. 두 예측 그림은 각각 `.research-hybrid`, `.research-facs`에서 `--y`만 바꿉니다. 교통 영상은 `.research-traffic`에서 별도로 지정합니다.
 
-## 4. Honors & Awards (2면 좌측)
+## 확인과 배포
 
-위치: `<div class="stacklist">` 안.
-```html
-<div class="brief">
-  <div class="brief-kicker">Honor · 2026</div>
-  <div class="brief-headline">수상명</div>
-  <div class="brief-sub">수여 기관·대회 설명.</div>
-</div>
-```
-많아지면 좌측 열이 세로 스크롤됩니다. 상단 통계의 **Awards 숫자**도 갱신하세요.
-
----
-
-## 5. Education / Skills (2면 좌측)
-
-- **학력**: `.edu-deg`(학위), `.edu-meta`(기관·기간), `.edu-sub`(부가) 텍스트만 수정.
-- **스킬**: `<div class="skills">` 안에 `<span class="skill">항목</span>` 추가/삭제.
-
----
-
-## 6. 통계 숫자 (1면 하단 `statbar`)
-
-`<div class="statbar">` 안 각 `<span class="n">숫자</span>`를 수정 (Publications / Citations / Journal / Awards). 논문·수상 추가 시 함께 갱신.
-
----
-
-## 7. 머리말 / 연락처 / 푸터
-
-- **마스트헤드**: `.mh-name`(이름), `.mh-sub`(직함 라인), 좌측 로고 `src/images/logo_yonsei.png`, 우측 빠른 링크.
-- **부제**: `.standfirst` 한 줄.
-- **연락처**: 1면 검은 박스 `.darkbox` 안 `.crow`들 / 하단 고정 `.footbar` / 마스트헤드 우측 — 세 곳을 함께 맞추세요.
-
----
-
-## 8. 인용수 연동 (예정)
-
-확정 후 React 이식 시, GitHub Action이 주간으로 **OpenAlex**에서 DOI별 인용수를 받아 `citations.json`으로 저장→표시할 예정입니다. (Google Scholar는 공개 API가 없어 자동 연동 불가; 숫자는 OpenAlex 기준, 정확한 수치는 Scholar 링크 참조.) 그 전까지 `Cited n`은 수동.
-
----
-
-## 9. 주의사항
-
-- 한 페이지가 화면을 넘기면 스냅(휙 넘김)이 어색해집니다. 항목이 많아지면: 뉴스=세로 스크롤(자동), 논문=가로 스크롤(자동), 좌측 열=세로 스크롤(자동)로 처리되니 **고정 영역(머리말·통계)** 만 화면에 맞게 유지하세요.
-- 이미지는 가능하면 가로 사진은 `news wide`, 세로 사진은 기본/`right`로.
-- 색은 흑백 + 네이비 강조 한 가지 원칙을 지키면 톤이 무너지지 않습니다.
+- 데스크톱에서 1·2·3면 전환과 논문 검색·필터를 확인하세요. 모바일에서는 소개(01 A) → 소식(01 B) → 이력·논문 → 연구 질문 순으로 읽히고, 가로로 밀지 않아도 본문이 보여야 합니다.
+- **Download CV**로 인쇄 미리보기를 여세요. 필터를 켠 상태에서도 사진·연락처·학력·수상과 전체 논문이 나오고 소식과 연구 기사는 빠져야 합니다. PDF는 인쇄 창에서 저장합니다.
+- `main`에 푸시하면 [배포 워크플로](.github/workflows/deploy.yml)가 `design-draft.html`을 사이트의 `index.html`로 복사하고 `public/`과 `src/images/`를 함께 배포합니다. 새 이미지는 이 두 폴더에 넣고 경로의 대소문자를 맞추세요.
